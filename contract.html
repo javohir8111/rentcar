@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qara — Shartnoma</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <div class="page-header">
+            <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <h1>Shartnoma</h1>
+            <div style="width:36px"></div>
+        </div>
+
+        <div class="contract-content">
+            <div class="contract-header-info">
+                <div class="contract-icon">📋</div>
+                <h2>Ijara shartnomasi</h2>
+                <p>№ QR-2026-0214 | 14.02.2026</p>
+            </div>
+
+            <div class="contract-parties" id="parties"></div>
+
+            <div class="contract-box" id="contractText">
+                <h4>1. Shartnoma predmeti</h4>
+                <p>Ushbu shartnoma bo'yicha Ijara beruvchi o'z mulki bo'lgan avtomobilni vaqtincha foydalanish uchun Ijarachiga topshiradi.</p>
+
+                <h4>2. Tomonlarning majburiyatlari</h4>
+                <p>2.1 Ijara beruvchi: texnik jihatdan soz holatdagi avtomobilni belgilangan vaqtda topshirishi shart.</p>
+                <p>2.2 Ijarachi: avtomobildan ehtiyotkorlik bilan foydalanishi, yo'l qoidalariga rioya qilishi, belgilangan muddatda qaytarishi shart.</p>
+
+                <h4>3. To'lov shartlari</h4>
+                <p>3.1 Ijara haqi kunlik hisoblanadi va oldindan to'lanadi.</p>
+                <p>3.2 Depozit summasi avtomobil qaytarilgandan so'ng 24 soat ichida qaytariladi.</p>
+
+                <h4>4. Javobgarlik</h4>
+                <p>4.1 Ijarachi avtomobilga yetkazilgan zarar uchun to'liq moddiy javobgarlik oladi.</p>
+                <p>4.2 YTH sodir bo'lgan taqdirda ijarachi darhol ijara beruvchiga xabar berishi shart.</p>
+
+                <h4>5. Shartnoma muddati</h4>
+                <p>Shartnoma ikki tomon imzolagan paytdan boshlab bron qilingan muddat tugaguncha amal qiladi.</p>
+            </div>
+
+            <div class="sign-section">
+                <h3 style="font-size:16px;font-weight:700;margin-bottom:12px">Elektron imzo</h3>
+                <div class="sign-area" id="signArea" onclick="signContract()">
+                    <span class="sign-area-text" id="signText">Imzo qo'yish uchun bosing</span>
+                </div>
+                <button class="sign-btn" id="signBtn" onclick="submitContract()">Shartnomani tasdiqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><span class="toast-icon" id="toastIcon"></span><span class="toast-text" id="toastText"></span></div>
+
+    <script src="app.js"></script>
+    <script>
+        const carId = getUrlParam('id') || 1;
+        const car = getCarById(carId);
+        let signed = false;
+
+        if (car) {
+            document.getElementById('parties').innerHTML = `
+                <div class="party-box">
+                    <div class="party-label">Ijara beruvchi</div>
+                    <div class="party-name">${car.ownerName}</div>
+                    <div class="party-id">ID: QR-${car.id}${car.ownerInitial}0${car.ownerTrips}</div>
+                </div>
+                <div class="party-box">
+                    <div class="party-label">Ijarachi</div>
+                    <div class="party-name">Abdulloh</div>
+                    <div class="party-id">ID: QR-U0089</div>
+                </div>
+            `;
+        }
+
+        function signContract() {
+            const area = document.getElementById('signArea');
+            const text = document.getElementById('signText');
+            area.classList.add('signed');
+            text.innerHTML = '<span class="signature-text">Abdulloh</span>';
+            signed = true;
+            showToast('✍️', 'Imzo qo\'yildi!');
+        }
+
+        function submitContract() {
+            if (!signed) {
+                showToast('⚠️', 'Avval imzo qo\'ying!');
+                return;
+            }
+            showToast('✅', 'Shartnoma tasdiqlandi!');
+            setTimeout(() => location.href = `handover.html?id=${carId}`, 1500);
+        }
+    </script>
+</body>
+
+</html>

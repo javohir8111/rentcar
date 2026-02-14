@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qara — Hamyon</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <div class="page-header">
+            <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <h1>Hamyon</h1>
+            <div style="width:36px"></div>
+        </div>
+        <div class="wallet-content">
+            <div class="wallet-balance-card">
+                <div class="wallet-label">Umumiy balans</div>
+                <div class="wallet-amount">4,850,000 <small>so'm</small></div>
+                <div class="wallet-actions">
+                    <button class="wallet-action-btn primary">💳 To'ldirish</button>
+                    <button class="wallet-action-btn">📤 Yechish</button>
+                </div>
+            </div>
+            <h3 class="wallet-section-title">So'nggi tranzaksiyalar</h3>
+            <div class="transaction-item">
+                <div class="transaction-icon income">💰</div>
+                <div class="transaction-info">
+                    <div class="transaction-title">Ijara daromadi — Malibu</div>
+                    <div class="transaction-date">14.02.2026</div>
+                </div>
+                <div class="transaction-amount income">+1,050,000</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon expense">💸</div>
+                <div class="transaction-info">
+                    <div class="transaction-title">Kia Sportage — ijara</div>
+                    <div class="transaction-date">01.02.2026</div>
+                </div>
+                <div class="transaction-amount expense">-900,000</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon income">💰</div>
+                <div class="transaction-info">
+                    <div class="transaction-title">Depozit qaytarildi</div>
+                    <div class="transaction-date">29.01.2026</div>
+                </div>
+                <div class="transaction-amount income">+500,000</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon income">💰</div>
+                <div class="transaction-info">
+                    <div class="transaction-title">Ijara daromadi — Malibu</div>
+                    <div class="transaction-date">25.01.2026</div>
+                </div>
+                <div class="transaction-amount income">+700,000</div>
+            </div>
+            <div class="transaction-item">
+                <div class="transaction-icon expense">💸</div>
+                <div class="transaction-info">
+                    <div class="transaction-title">Xizmat haqqi</div>
+                    <div class="transaction-date">25.01.2026</div>
+                </div>
+                <div class="transaction-amount expense">-70,000</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qara — Mening mashinalarim</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <div class="page-header">
+            <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <h1>Mening mashinalarim</h1>
+            <button class="icon-btn" onclick="location.href='add-car.html'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        </div>
+        <div class="mycars-content">
+            <div class="mycar-card">
+                <div class="mycar-img sedan-bg" style="display:flex;align-items:center;justify-content:center">
+                    <svg width="140" height="70" viewBox="0 0 160 80" fill="none"><path d="M25 60C25 60 32 38 55 35L75 28H100L120 35C143 38 135 60 135 60" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/><circle cx="45" cy="63" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/><circle cx="115" cy="63" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/></svg>
+                    <div class="mycar-status status-active">Faol</div>
+                </div>
+                <div class="mycar-info">
+                    <h3>Chevrolet Malibu 2023</h3>
+                    <div class="mycar-stats"><span>⭐ 4.9</span><span>🚗 47 safar</span><span>💰 16.5M so'm</span></div>
+                    <div class="mycar-actions">
+                        <button class="mycar-action-btn primary">Tahrirlash</button>
+                        <button class="mycar-action-btn">To'xtatish</button>
+                        <button class="mycar-action-btn">Statistika</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mycar-card">
+                <div class="mycar-img economy-bg" style="display:flex;align-items:center;justify-content:center">
+                    <svg width="140" height="70" viewBox="0 0 160 80" fill="none"><path d="M25 60C25 60 32 38 55 35L75 28H100L120 35C143 38 135 60 135 60" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/><circle cx="45" cy="63" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/><circle cx="115" cy="63" r="7" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/></svg>
+                    <div class="mycar-status status-pending">Tekshiruvda</div>
+                </div>
+                <div class="mycar-info">
+                    <h3>Chevrolet Cobalt 2022</h3>
+                    <div class="mycar-stats"><span>⭐ —</span><span>🚗 0 safar</span><span>💰 0 so'm</span></div>
+                    <div class="mycar-actions">
+                        <button class="mycar-action-btn primary">Tahrirlash</button>
+                        <button class="mycar-action-btn" style="color:var(--danger)">O'chirish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="bottom-nav">
+        <button class="nav-item" onclick="location.href='index.html'"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Bosh sahifa</span></button>
+        <button class="nav-item" onclick="location.href='search.html'"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Qidiruv</span></button>
+        <button class="nav-center-btn" onclick="location.href='add-car.html'"><svg viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <button class="nav-item" onclick="location.href='my-bookings.html'"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Bronlarim</span></button>
+        <button class="nav-item" onclick="location.href='profile.html'"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profil</span></button>
+    </nav>
+    <div class="toast" id="toast"><span class="toast-icon" id="toastIcon"></span><span class="toast-text" id="toastText"></span></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

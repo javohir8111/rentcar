@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qara — Mashina qo'shish</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <div class="page-header">
+            <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <h1>Mashina qo'shish</h1>
+            <div style="width:36px"></div>
+        </div>
+
+        <div class="addcar-content">
+            <div class="addcar-section">
+                <h3>📸 Rasmlar</h3>
+                <div class="photo-grid">
+                    <div class="photo-add" onclick="showToast('📸','Galereya ochilmoqda...')">
+                        <span class="photo-add-icon">+</span>
+                        <span class="photo-add-text">Qo'shish</span>
+                    </div>
+                    <div class="photo-item sedan-bg" style="display:flex;align-items:center;justify-content:center"><span style="font-size:10px;color:var(--text-tertiary)">Old</span></div>
+                    <div class="photo-item suv-bg" style="display:flex;align-items:center;justify-content:center"><span style="font-size:10px;color:var(--text-tertiary)">Yon</span></div>
+                    <div class="photo-item premium-bg" style="display:flex;align-items:center;justify-content:center"><span style="font-size:10px;color:var(--text-tertiary)">Orqa</span></div>
+                    <div class="photo-item electric-bg" style="display:flex;align-items:center;justify-content:center"><span style="font-size:10px;color:var(--text-tertiary)">Salon</span></div>
+                    <div class="photo-add" onclick="showToast('📸','Galereya ochilmoqda...')">
+                        <span class="photo-add-icon">+</span>
+                        <span class="photo-add-text">Yana</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="addcar-section">
+                <h3>🚗 Mashina ma'lumotlari</h3>
+                <div class="input-group mb-16">
+                    <label>Brend va model</label>
+                    <input type="text" class="form-input" placeholder="Masalan: Chevrolet Malibu">
+                </div>
+                <div class="form-row mb-16">
+                    <div class="input-group">
+                        <label>Yil</label>
+                        <select class="form-select">
+                            <option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Rang</label>
+                        <select class="form-select">
+                            <option>Qora</option><option>Oq</option><option>Kumush</option><option>Ko'k</option><option>Qizil</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row mb-16">
+                    <div class="input-group">
+                        <label>Uzatma</label>
+                        <select class="form-select">
+                            <option>Avtomat</option><option>Mexanika</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Yoqilg'i</label>
+                        <select class="form-select">
+                            <option>Benzin</option><option>Metan</option><option>Dizel</option><option>Elektr</option><option>Gibrid</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row mb-16">
+                    <div class="input-group">
+                        <label>O'rindiq soni</label>
+                        <select class="form-select">
+                            <option>5</option><option>4</option><option>7</option><option>2</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Probeg (km)</label>
+                        <input type="number" class="form-input" placeholder="50,000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="addcar-section">
+                <h3>💰 Narx va mavjudlik</h3>
+                <div class="input-group mb-16">
+                    <label>Kunlik ijara narxi (so'm)</label>
+                    <input type="number" class="form-input" placeholder="350,000" id="dailyPrice" oninput="calcEstimate()">
+                </div>
+                <div style="background:var(--accent-dim);border-radius:var(--radius-sm);padding:12px;margin-bottom:16px">
+                    <p style="font-size:12px;color:var(--accent);font-weight:600">💡 Taxminiy oylik daromad: <span id="monthlyEstimate">0</span> so'm</p>
+                </div>
+                <div class="avail-toggle-section">
+                    <label style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:8px">Mavjud kunlar</label>
+                    <div class="avail-days" id="availDays"></div>
+                </div>
+            </div>
+
+            <div class="addcar-section">
+                <h3>📍 Joylashuv</h3>
+                <div class="input-group mb-16">
+                    <label>Manzil</label>
+                    <input type="text" class="form-input" placeholder="Toshkent, Chilonzor tumani">
+                </div>
+                <div style="height:120px;background:var(--bg-card);border-radius:var(--radius-md);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+                    <span style="font-size:13px;color:var(--text-tertiary)">🗺️ Xaritada tanlash</span>
+                </div>
+            </div>
+
+            <div class="addcar-section">
+                <h3>📝 Qoidalar</h3>
+                <div class="input-group mb-16">
+                    <label>Mashina haqida</label>
+                    <textarea class="form-textarea" rows="3" placeholder="Mashinangiz haqida qisqacha yozing..."></textarea>
+                </div>
+                <div id="ruleToggles" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
+            </div>
+
+            <div class="addcar-section">
+                <h3>📄 Hujjatlar</h3>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                    <div class="verify-upload-card">
+                        <div class="verify-upload-icon">📋</div>
+                        <div class="verify-upload-info">
+                            <div class="verify-upload-name">Tex pasport</div>
+                            <div class="verify-upload-status">Yuklanmagan</div>
+                        </div>
+                        <button class="verify-upload-btn" onclick="showToast('📎','Fayl tanlang...')">Yuklash</button>
+                    </div>
+                    <div class="verify-upload-card">
+                        <div class="verify-upload-icon">🛡️</div>
+                        <div class="verify-upload-info">
+                            <div class="verify-upload-name">Sug'urta polisi</div>
+                            <div class="verify-upload-status">Yuklanmagan</div>
+                        </div>
+                        <button class="verify-upload-btn" onclick="showToast('📎','Fayl tanlang...')">Yuklash</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="publish-btn" onclick="publishCar()">🚀 E'lonni chop etish</button>
+            <div style="height:100px"></div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item" onclick="location.href='index.html'"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Bosh sahifa</span></button>
+        <button class="nav-item" onclick="location.href='search.html'"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Qidiruv</span></button>
+        <button class="nav-center-btn active" style="box-shadow:0 0 20px rgba(232,255,0,0.4)" onclick="location.href='add-car.html'"><svg viewBox="0 0 24 24" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <button class="nav-item" onclick="location.href='my-bookings.html'"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Bronlarim</span></button>
+        <button class="nav-item" onclick="location.href='profile.html'"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profil</span></button>
+    </nav>
+
+    <div class="toast" id="toast"><span class="toast-icon" id="toastIcon"></span><span class="toast-text" id="toastText"></span></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Availability days
+        const dayNames = ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
+        document.getElementById('availDays').innerHTML = dayNames.map((d, i) => `
+            <button class="avail-day-toggle ${i>=4?'active':''}" onclick="this.classList.toggle('active')">${d}</button>
+        `).join('');
+
+        // Rules toggles
+        const rules = ['Chekish taqiqlangan', 'Hayvon olib kirish mumkin emas', 'Shahardan tashqarida haydash mumkin', 'Kunlik limit: 300 km'];
+        document.getElementById('ruleToggles').innerHTML = rules.map((r, i) => `
+            <label style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg-card);border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer">
+                <input type="checkbox" ${i<2?'checked':''} style="width:18px;height:18px;accent-color:#E8FF00">
+                <span style="font-size:13px">${r}</span>
+            </label>
+        `).join('');
+
+        function calcEstimate() {
+            const price = parseInt(document.getElementById('dailyPrice').value) || 0;
+            document.getElementById('monthlyEstimate').textContent = formatPrice(price * 20);
+        }
+
+        function publishCar() {
+            showToast('🎉', "E'lon muvaffaqiyatli chop etildi!");
+            setTimeout(() => location.href = 'my-cars.html', 1500);
+        }
+    </script>
+</body>
+
+</html>

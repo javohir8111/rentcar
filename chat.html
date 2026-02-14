@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qara — Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app" style="display:flex;flex-direction:column;height:100dvh">
+        <div class="page-header">
+            <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <div style="text-align:center">
+                <h1 style="font-size:16px">Sardor</h1>
+                <p style="font-size:11px;color:var(--success)">● Online</p>
+            </div>
+            <button class="icon-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg received">
+                <p>Assalomu alaykum! Malibu hali mavjudmi?</p>
+                <div class="chat-msg-time">14:22</div>
+            </div>
+            <div class="chat-msg sent">
+                <p>Vaalaykum assalom! Ha, mavjud. Qachon kerak?</p>
+                <div class="chat-msg-time">14:23</div>
+            </div>
+            <div class="chat-msg received">
+                <p>Bugundan yakshanbagacha olmoqchiman. Bron qilsam bo'ladimi?</p>
+                <div class="chat-msg-time">14:24</div>
+            </div>
+            <div class="chat-msg sent">
+                <p>Albatta! Ilovadan bron qilib qo'ying, men tasdiqlayman 👍</p>
+                <div class="chat-msg-time">14:25</div>
+            </div>
+            <div class="chat-msg received">
+                <p>Rahmat! Hozir bron qilaman</p>
+                <div class="chat-msg-time">14:26</div>
+            </div>
+        </div>
+        <div class="chat-input-bar">
+            <input type="text" class="chat-input" placeholder="Xabar yozing..." id="chatInput" onkeypress="if(event.key==='Enter')sendMsg()">
+            <button class="chat-send-btn" onclick="sendMsg()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        </div>
+    </div>
+    <script>
+        function sendMsg() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const chat = document.getElementById('chatMessages');
+            const now = new Date();
+            chat.innerHTML += `<div class="chat-msg sent"><p>${msg}</p><div class="chat-msg-time">${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}</div></div>`;
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+            setTimeout(() => {
+                chat.innerHTML += `<div class="chat-msg received"><p>Rahmat, tushundim! 👍</p><div class="chat-msg-time">${now.getHours()}:${String(now.getMinutes()+1).padStart(2,'0')}</div></div>`;
+                chat.scrollTop = chat.scrollHeight;
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Qara — Topshirish akti</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <div class="page-header">
+            <button class="back-btn" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <h1>Topshirish-qabul akti</h1>
+            <div style="width:36px"></div>
+        </div>
+
+        <div class="handover-content">
+            <div class="handover-steps">
+                <div class="handover-step done"></div>
+                <div class="handover-step done"></div>
+                <div class="handover-step done"></div>
+                <div class="handover-step current"></div>
+            </div>
+
+            <h3 style="font-size:18px;font-weight:700;margin-bottom:4px">Mashina holatini yozib oling</h3>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:20px">Mashina holatini rasm va video bilan fiksatsiya qiling</p>
+
+            <div class="upload-zone" id="uploadZone" onclick="addPhoto()">
+                <div class="upload-icon">📸</div>
+                <div class="upload-text">Rasm/Video yuklang</div>
+                <div class="upload-sub">Mashina tashqi va ichki ko'rinishi</div>
+            </div>
+
+            <div class="upload-previews" id="previews">
+                <div class="upload-preview-item" onclick="addPhoto()">📸</div>
+                <div class="upload-preview-item" style="background:linear-gradient(135deg,#1a2a3a,#0d1b2a)">
+                    <span style="font-size:11px;color:var(--text-tertiary)">Old tomon</span>
+                </div>
+                <div class="upload-preview-item" style="background:linear-gradient(135deg,#2a1a1a,#1a0d0d)">
+                    <span style="font-size:11px;color:var(--text-tertiary)">Orqa tomon</span>
+                </div>
+            </div>
+
+            <div class="mileage-fuel-row">
+                <div class="input-group">
+                    <label>Probeg (km)</label>
+                    <input type="number" class="form-input" placeholder="45,230" value="45230">
+                </div>
+                <div class="input-group">
+                    <label>Yoqilg'i darajasi</label>
+                    <select class="form-select">
+                        <option>To'liq (100%)</option>
+                        <option>3/4 (75%)</option>
+                        <option>1/2 (50%)</option>
+                        <option>1/4 (25%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom:16px">
+                <label>Izoh (ixtiyoriy)</label>
+                <textarea class="form-textarea" placeholder="Mashina holatiga doir izoh yozing..."></textarea>
+            </div>
+
+            <div style="background:var(--bg-card);border-radius:var(--radius-md);padding:14px;border:1px solid var(--border);margin-bottom:16px">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+                    <span style="font-size:18px">📋</span>
+                    <span style="font-size:14px;font-weight:600">Tekshiruv ro'yxati</span>
+                </div>
+                <div id="checklist" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+
+            <button class="confirm-booking-btn" onclick="submitHandover()">✅ Tasdiqlash</button>
+            <div style="height:20px"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><span class="toast-icon" id="toastIcon"></span><span class="toast-text" id="toastText"></span></div>
+
+    <script src="app.js"></script>
+    <script>
+        const checks = ['Tashqi ko\'rinish yaxshi', 'Salon toza', 'Shina holati yaxshi', 'Chiroqlar ishlaydi', 'Konditsioner ishlaydi', 'Hujjatlar mavjud'];
+        document.getElementById('checklist').innerHTML = checks.map((c, i) => `
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);cursor:pointer">
+                <input type="checkbox" id="check${i}" style="width:18px;height:18px;accent-color:#E8FF00"> ${c}
+            </label>
+        `).join('');
+
+        function addPhoto() {
+            showToast('📸', 'Kamera ochilmoqda...');
+        }
+
+        function submitHandover() {
+            const allChecked = checks.every((c, i) => document.getElementById('check' + i).checked);
+            if (!allChecked) {
+                showToast('⚠️', 'Barcha bandlarni tekshiring!');
+                return;
+            }
+            showToast('✅', 'Akt tasdiqlandi! Yoqimli safar!');
+            setTimeout(() => location.href = 'my-bookings.html', 1500);
+        }
+    </script>
+</body>
+
+</html>
